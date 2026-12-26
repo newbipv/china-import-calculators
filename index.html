@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>China Import Cost & Volumetric Weight Calculator (1688 / Taobao)</title>
+  <meta name="description" content="Free client-side calculator for 1688 and Taobao volumetric shipping weight (5000 / 6000) and transparent CNY 6 / 5% buying fees." />
+  <style>
+    :root { --bg:#f7f7f4; --card:#ffffff; --ink:#10201e; --muted:#525e5a; --brand:#b4461b; --line:#dcdfd9; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    main { max-width:920px; margin:32px auto; padding:0 18px; }
+    header { margin-bottom:24px; }
+    h1 { margin:0 0 8px; font-size:clamp(1.5rem,3vw,2.1rem); letter-spacing:-0.02em; }
+    p { margin:0 0 12px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap:18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+    h2 { margin:0 0 12px; font-size:1.1rem; }
+    label { display:block; font-size:0.86rem; font-weight:600; margin:10px 0 4px; }
+    input, select { width:100%; padding:9px 11px; border:1px solid #c6cbc3; border-radius:8px; font-size:0.95rem; }
+    .out { margin-top:14px; padding:12px; border-radius:10px; background:#f3f5f1; font-size:0.92rem; }
+    .out strong { color:var(--brand); }
+    .links { margin-top:24px; padding:18px 20px; background:var(--card); border:1px solid var(--line); border-radius:14px; font-size:0.92rem; }
+    a { color:var(--brand); text-decoration:underline; }
+    ul { margin:8px 0 0; padding-left:18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>China Import Fee & Volumetric Weight Calculator</h1>
+      <p>Zero-tracking reference calculators for overseas buyers ordering from 1688, Taobao, Tmall, JD, and Pinduoduo.</p>
+    </header>
+    <div class="grid">
+      <section class="card">
+        <h2>1. Stage-1 Buying Fee (CNY 6 / 5%)</h2>
+        <label for="goods">Actual goods amount after shop coupons (CNY)</label>
+        <input id="goods" type="number" min="0" step="0.01" value="180" />
+        <label for="dom">Domestic China delivery (CNY, excluded from 5% base)</label>
+        <input id="dom" type="number" min="0" step="0.01" value="12" />
+        <div class="out" id="feeOut"></div>
+      </section>
+      <section class="card">
+        <h2>2. Volumetric vs. Chargeable Weight</h2>
+        <label for="dims">Outer carton L × W × H (cm) & Divisor</label>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+          <input id="l" type="number" min="1" value="50" aria-label="Length cm" />
+          <input id="w" type="number" min="1" value="40" aria-label="Width cm" />
+          <input id="h" type="number" min="1" value="30" aria-label="Height cm" />
+          <select id="div"><option value="5000">÷ 5000</option><option value="6000">÷ 6000</option></select>
+        </div>
+        <label for="act">Actual scale weight (kg)</label>
+        <input id="act" type="number" min="0" step="0.1" value="5.5" />
+        <div class="out" id="volOut"></div>
+      </section>
+    </div>
+    <section class="links">
+      <strong>Full Interactive Suite & Reference Guides:</strong>
+      <ul>
+        <li><a href="https://chinacarty.com/tools" target="_blank" rel="noopener">ChinaCarty Interactive 3D Packing & 8-Tool Suite</a> (3D bin packing, 22-country compliance & 200+ Chinese sourcing keywords)</li>
+        <li><a href="https://chinacarty.com/guides/buying-fees" target="_blank" rel="noopener">CNY 6 / 5% Purchasing Fee Rules</a> — CNY 0 ChinaCarty service fee on international shipping</li>
+        <li><a href="https://chinacarty.com/guides/volumetric-weight" target="_blank" rel="noopener">International Volumetric Weight & Deboxing Guide</a></li>
+        <li><a href="https://chinacarty.com/guides/shipping-restrictions" target="_blank" rel="noopener">22-Country Restricted Items Checklist</a></li>
+      </ul>
+    </section>
+  </main>
+  <script type="module">
+    function calcFee(g) { return g <= 0 ? 0 : g <= 100 ? 6 : Math.round((g * 0.05 + Number.EPSILON) * 100) / 100; }
+    function update() {
+      const g = Math.max(0, Number(document.getElementById("goods").value || 0));
+      const d = Math.max(0, Number(document.getElementById("dom").value || 0));
+      const fee = calcFee(g);
+      const total = Math.round((g + d + fee) * 100) / 100;
+      document.getElementById("feeOut").innerHTML =
+        `Buying fee: <strong>CNY ${fee.toFixed(2)}</strong> (${g === 0 ? "none" : g <= 100 ? "flat CNY 6" : "5% of goods"})<br/>Stage-1 subtotal: <strong>CNY ${total.toFixed(2)}</strong> (international shipping quoted separately with CNY 0 service fee).`;
+      const l = Math.max(0, Number(document.getElementById("l").value || 0));
+      const w = Math.max(0, Number(document.getElementById("w").value || 0));
+      const h = Math.max(0, Number(document.getElementById("h").value || 0));
+      const div = Number(document.getElementById("div").value || 5000);
+      const act = Math.max(0, Number(document.getElementById("act").value || 0));
+      const vol = Math.round(((l * w * h) / div) * 100) / 100;
+      const chg = Math.max(act, vol);
+      document.getElementById("volOut").innerHTML =
+        `Volumetric weight: <strong>${vol.toFixed(2)} kg</strong><br/>Chargeable weight: <strong>${chg.toFixed(2)} kg</strong> (${vol > act ? "billed by volume" : "billed by actual weight"}).`;
+    }
+    for (const id of ["goods", "dom", "l", "w", "h", "div", "act"]) {
+      document.getElementById(id).addEventListener("input", update);
+    }
+    update();
+  </script>
+</body>
+</html>

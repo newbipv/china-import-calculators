@@ -1,0 +1,24 @@
+{
+  "name": "china-import-calculators",
+  "version": "1.0.0",
+  "description": "Zero-dependency calculators for Taobao, 1688, JD, and Pinduoduo buyers: volumetric weight (5000/6000), deboxing savings, CNY 6 / 5% buying fees, and compliance pre-checks.",
+  "type": "module",
+  "main": "./src/calculators.mjs",
+  "bin": {
+    "china-import-calc": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "china-sourcing",
+    "1688",
+    "taobao",
+    "volumetric-weight",
+    "shipping-calculator",
+    "import-cost",
+    "freight-consolidation"
+  ],
+  "homepage": "https://chinacarty.com/tools",
+  "license": "MIT"
+}
