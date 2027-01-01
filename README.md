@@ -9,7 +9,7 @@ Zero-dependency JavaScript calculators and an offline static HTML workbench for 
 
 Overseas buyers and small businesses ordering from **Taobao, Tmall, 1688, JD, or Pinduoduo** often miscalculate two numbers before shipping:
 
-1. **Purchasing fee base**: whether China domestic delivery enters the percentage fee base. Here, actual goods after usable store coupons `<= CNY 100` take a flat `CNY 6`, amounts `> CNY 100` take `5%`, domestic shipping stays out of the `5%` base, and international freight carries **CNY 0 service fee**.
+1. **Purchasing fee base**: whether China domestic delivery enters the percentage fee base. Here, standard domestic goods after usable store coupons `<= CNY 100` take a flat `CNY 6` and `> CNY 100` take `5%`; cross-border import listings (e.g., Tmall Global `tmall.hk`, JD Worldwide `jd.hk`, bonded-warehouse imports) are calculated at a flat `10%` of goods value instead of CNY 6 / 5%. China domestic shipping always stays out of the fee base, and international freight carries **CNY 0 service fee**.
 2. **Chargeable weight**: international carriers charge the greater of actual scale weight and volumetric weight (`L × W × H cm ÷ 5000` or `6000`). Removing bulky retail boxes (for example, multi-pair footwear cartons) frequently cuts chargeable weight significantly.
 
 ## Quick CLI Usage (Node >= 18)
@@ -51,11 +51,14 @@ console.log(
 
 Open [`index.html`](./index.html) directly in any browser (or enable **GitHub Pages** on `main` / root) for a zero-dependency web calculator.
 
-## Further Sourcing Guides
+## Further Sourcing Guides & Official Verification
 
 - [International Volumetric Weight & Deboxing Guide](https://chinacarty.com/guides/volumetric-weight)
+- [Tmall Global & Cross-Border Import 10% Buying Guide](https://chinacarty.com/guides/tmall-global-buying-agent)
 - [Prohibited & Restricted Items Checklist (22 Countries)](https://chinacarty.com/guides/shipping-restrictions)
 - [Small-Batch CNC & 1688 Inspection Checklist](https://chinacarty.com/guides/sourcing-cnc-machined-parts-china)
+- [ChinaCarty Official FAQ](https://chinacarty.com/faq) | [Contact & Support](https://chinacarty.com/contact) | [Independent Trustpilot Reviews](https://www.trustpilot.com/review/chinacarty.com)
+- Companion interactive tools: [China Sourcing & Freight Tools (Cloudflare Pages)](https://china-sourcing-tools.pages.dev/)
 
 ## License
 
