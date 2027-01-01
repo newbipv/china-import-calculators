@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>China Import Cost & Volumetric Weight Calculator (1688 / Taobao)</title>
-  <meta name="description" content="Free client-side calculator for 1688 and Taobao volumetric shipping weight (5000 / 6000) and transparent CNY 6 / 5% buying fees." />
+  <title>China Import Cost &amp; Volumetric Weight Calculator (1688 / Taobao / Tmall Global)</title>
+  <meta name="description" content="Free client-side calculator for 1688, Taobao and Tmall Global buying fees (CNY 6 / 5% domestic vs flat 10% cross-border import) and volumetric shipping weight (5000 / 6000)." />
   <style>
     :root { --bg:#f7f7f4; --card:#ffffff; --ink:#10201e; --muted:#525e5a; --brand:#b4461b; --line:#dcdfd9; }
     * { box-sizing: border-box; }
@@ -23,26 +23,32 @@
     .links { margin-top:24px; padding:18px 20px; background:var(--card); border:1px solid var(--line); border-radius:14px; font-size:0.92rem; }
     a { color:var(--brand); text-decoration:underline; }
     ul { margin:8px 0 0; padding-left:18px; }
+    li { margin:6px 0; }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>China Import Fee & Volumetric Weight Calculator</h1>
-      <p>Zero-tracking reference calculators for overseas buyers ordering from 1688, Taobao, Tmall, JD, and Pinduoduo.</p>
+      <h1>China Import Fee &amp; Volumetric Weight Calculator (2027)</h1>
+      <p>Zero-tracking reference calculators for overseas buyers ordering from 1688, Taobao, Tmall, JD, Pinduoduo, Weidian, Xianyu, and Tmall Global.</p>
     </header>
     <div class="grid">
       <section class="card">
-        <h2>1. Stage-1 Buying Fee (CNY 6 / 5%)</h2>
-        <label for="goods">Actual goods amount after shop coupons (CNY)</label>
+        <h2>1. Stage-1 Buying Fee (Domestic 6 / 5% vs Import 10%)</h2>
+        <label for="tier">Listing Type</label>
+        <select id="tier">
+          <option value="domestic">Ordinary Domestic (Taobao, 1688, Tmall, JD, Pinduoduo, Weidian, Xianyu)</option>
+          <option value="import">Cross-Border Import (Tmall Global tmall.hk, JD Worldwide — flat 10%)</option>
+        </select>
+        <label for="goods">Actual goods amount after usable shop coupons (CNY)</label>
         <input id="goods" type="number" min="0" step="0.01" value="180" />
-        <label for="dom">Domestic China delivery (CNY, excluded from 5% base)</label>
+        <label for="dom">Domestic China delivery (CNY, excluded from fee base)</label>
         <input id="dom" type="number" min="0" step="0.01" value="12" />
         <div class="out" id="feeOut"></div>
       </section>
       <section class="card">
         <h2>2. Volumetric vs. Chargeable Weight</h2>
-        <label for="dims">Outer carton L × W × H (cm) & Divisor</label>
+        <label for="l">Outer carton L × W × H (cm) &amp; Divisor</label>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
           <input id="l" type="number" min="1" value="50" aria-label="Length cm" />
           <input id="w" type="number" min="1" value="40" aria-label="Width cm" />
@@ -55,24 +61,31 @@
       </section>
     </div>
     <section class="links">
-      <strong>Full Interactive Suite & Reference Guides:</strong>
+      <strong>Full Interactive Suite, Official FAQ &amp; Reference Guides:</strong>
       <ul>
-        <li><a href="https://chinacarty.com/tools" target="_blank" rel="noopener">ChinaCarty Interactive 3D Packing & 8-Tool Suite</a> (3D bin packing, 22-country compliance & 200+ Chinese sourcing keywords)</li>
-        <li><a href="https://chinacarty.com/guides/buying-fees" target="_blank" rel="noopener">CNY 6 / 5% Purchasing Fee Rules</a> — CNY 0 ChinaCarty service fee on international shipping</li>
-        <li><a href="https://chinacarty.com/guides/volumetric-weight" target="_blank" rel="noopener">International Volumetric Weight & Deboxing Guide</a></li>
-        <li><a href="https://chinacarty.com/guides/shipping-restrictions" target="_blank" rel="noopener">22-Country Restricted Items Checklist</a></li>
+        <li><a href="https://chinacarty.com/tools" target="_blank" rel="noopener">ChinaCarty Interactive 3D Packing &amp; 8-Tool Suite</a> (3D bin packing, 22-country compliance &amp; 200+ Chinese sourcing keywords)</li>
+        <li><a href="https://chinacarty.com/guides/buying-fees" target="_blank" rel="noopener">Buying Fees &amp; Calculator</a> — CNY 6 / 5% domestic, flat 10% <a href="https://chinacarty.com/guides/tmall-global-buying-agent" target="_blank" rel="noopener">Tmall Global import</a>, and CNY 0 ChinaCarty service fee on international shipping</li>
+        <li><a href="https://chinacarty.com/guides/volumetric-weight" target="_blank" rel="noopener">International Volumetric Weight &amp; Deboxing Guide</a> · <a href="https://chinacarty.com/guides/china-parcel-consolidation" target="_blank" rel="noopener">Parcel Consolidation</a></li>
+        <li><a href="https://chinacarty.com/guides/shipping-restrictions" target="_blank" rel="noopener">22-Country Restricted Items Checklist</a> · <a href="https://china-sourcing-tools.pages.dev/22-country-restricted-items.html" target="_blank" rel="noopener">Interactive Pre-Check Tool</a></li>
+        <li><a href="https://chinacarty.com/faq" target="_blank" rel="noopener">ChinaCarty Official FAQ</a> · <a href="https://chinacarty.com/contact" target="_blank" rel="noopener">Contact &amp; WhatsApp Support</a> · <a href="https://www.trustpilot.com/review/chinacarty.com" target="_blank" rel="noopener">Independent Trustpilot Reviews</a></li>
       </ul>
     </section>
   </main>
   <script type="module">
-    function calcFee(g) { return g <= 0 ? 0 : g <= 100 ? 6 : Math.round((g * 0.05 + Number.EPSILON) * 100) / 100; }
+    function calcFee(g, isImport) {
+      if (g <= 0) return 0;
+      if (isImport) return Math.round((g * 0.1 + Number.EPSILON) * 100) / 100;
+      return g <= 100 ? 6 : Math.round((g * 0.05 + Number.EPSILON) * 100) / 100;
+    }
     function update() {
+      const isImport = document.getElementById("tier").value === "import";
       const g = Math.max(0, Number(document.getElementById("goods").value || 0));
       const d = Math.max(0, Number(document.getElementById("dom").value || 0));
-      const fee = calcFee(g);
+      const fee = calcFee(g, isImport);
       const total = Math.round((g + d + fee) * 100) / 100;
+      const rule = g === 0 ? "none" : isImport ? "flat 10% cross-border import" : g <= 100 ? "flat CNY 6" : "5% of goods";
       document.getElementById("feeOut").innerHTML =
-        `Buying fee: <strong>CNY ${fee.toFixed(2)}</strong> (${g === 0 ? "none" : g <= 100 ? "flat CNY 6" : "5% of goods"})<br/>Stage-1 subtotal: <strong>CNY ${total.toFixed(2)}</strong> (international shipping quoted separately with CNY 0 service fee).`;
+        `Buying fee: <strong>CNY ${fee.toFixed(2)}</strong> (${rule})<br/>Stage-1 subtotal: <strong>CNY ${total.toFixed(2)}</strong> (international shipping quoted separately with CNY 0 service fee).`;
       const l = Math.max(0, Number(document.getElementById("l").value || 0));
       const w = Math.max(0, Number(document.getElementById("w").value || 0));
       const h = Math.max(0, Number(document.getElementById("h").value || 0));
@@ -83,7 +96,7 @@
       document.getElementById("volOut").innerHTML =
         `Volumetric weight: <strong>${vol.toFixed(2)} kg</strong><br/>Chargeable weight: <strong>${chg.toFixed(2)} kg</strong> (${vol > act ? "billed by volume" : "billed by actual weight"}).`;
     }
-    for (const id of ["goods", "dom", "l", "w", "h", "div", "act"]) {
+    for (const id of ["tier", "goods", "dom", "l", "w", "h", "div", "act"]) {
       document.getElementById(id).addEventListener("input", update);
     }
     update();
