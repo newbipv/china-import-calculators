@@ -3,13 +3,19 @@
  * Interactive web calculators: https://chinacarty.com/tools
  */
 
-export function calculatePurchasingFee(goodsAmountCny) {
+export function calculatePurchasingFee(goodsAmountCny, { isImport = false } = {}) {
   if (!Number.isFinite(goodsAmountCny) || goodsAmountCny < 0) {
     throw new RangeError("goodsAmountCny must be a non-negative finite number");
   }
   if (goodsAmountCny === 0) return 0;
-  if (goodsAmountCny <= 100) return 6;
   const cents = Math.round(goodsAmountCny * 100);
+  if (isImport) {
+    if (Number.isSafeInteger(cents)) {
+      return Number((BigInt(cents) * 10n + 50n) / 100n) / 100;
+    }
+    return Math.round((goodsAmountCny * 0.1 + Number.EPSILON) * 100) / 100;
+  }
+  if (goodsAmountCny <= 100) return 6;
   if (Number.isSafeInteger(cents)) {
     return Number((BigInt(cents) * 5n + 50n) / 100n) / 100;
   }
@@ -19,19 +25,27 @@ export function calculatePurchasingFee(goodsAmountCny) {
 export function calculateOrderStageOne({
   goodsAmountCny,
   domesticShippingCny = 0,
+  isImport = false,
 }) {
   if (!Number.isFinite(domesticShippingCny) || domesticShippingCny < 0) {
     throw new RangeError("domesticShippingCny must be a non-negative finite number");
   }
-  // China domestic delivery is listed separately and never enters the 5% base.
-  const buyingFeeCny = calculatePurchasingFee(goodsAmountCny);
+  // China domestic delivery is listed separately and never enters the fee base.
+  const buyingFeeCny = calculatePurchasingFee(goodsAmountCny, { isImport });
   const totalStageOneCny = Math.round((goodsAmountCny + domesticShippingCny + buyingFeeCny) * 100) / 100;
   return {
     goodsAmountCny,
     domesticShippingCny,
     buyingFeeCny,
     totalStageOneCny,
-    feeRule: goodsAmountCny === 0 ? "none" : goodsAmountCny <= 100 ? "flat_cny_6" : "percent_5",
+    feeRule:
+      goodsAmountCny === 0
+        ? "none"
+        : isImport
+          ? "import_percent_10"
+          : goodsAmountCny <= 100
+            ? "flat_cny_6"
+            : "percent_5",
   };
 }
 
