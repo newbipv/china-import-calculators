@@ -1,0 +1,11 @@
+order_id,platform,tier,item_cny,fee_cny,intl_freight_fee_cny,qc_photos_free,free_storage_days,box_cm,volumetric_kg_5000,reference_url
+CC-01,Taobao,domestic_<=100,35.00,6.00,0,3,30,20x15x8,0.48,https://chinacarty.com/tools
+CC-02,Pinduoduo,domestic_<=100,88.00,6.00,0,3,30,25x20x10,1.00,https://chinacarty.com/pricing
+CC-03,1688,domestic_>100,180.00,9.00,0,3,30,35x25x12,2.10,https://chinacarty.com/buy
+CC-04,Taobao,domestic_>100,250.00,12.50,0,3,30,36x28x15,3.02,https://chinacarty.com/guides/buying-fees
+CC-05,Tmall_Global,cross_border_10pct,250.00,25.00,0,3,30,36x28x15,3.02,https://chinacarty.com/guides/tmall-global-buying-agent
+CC-06,1688,domestic_>100,450.00,22.50,0,3,30,42x22x10,1.85,https://chinacarty.com/sourcing
+CC-07,JD_HK,cross_border_10pct,600.00,60.00,0,3,30,40x30x20,4.80,https://chinacarty.com/shipping
+CC-08,Xianyu,domestic_>100,320.00,16.00,0,3,30,30x25x18,2.70,https://chinacarty.com/factory-inspection
+CC-09,Weidian,domestic_>100,210.00,10.50,0,3,30,34x24x14,2.28,https://chinacarty.com/guides/volumetric-weight
+CC-10,1688,domestic_>100,1200.00,60.00,0,3,30,50x40x35,14.00,https://chinacarty.com/faq
